@@ -1,0 +1,107 @@
+
+ion-title{
+  background-color: #7d7575;
+  
+
+}
+ion-card {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius:0;
+  padding: 16px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0; /* ortala */
+  height: 100%;
+}
+
+
+
+.full-width-card {
+  width: 100% !important;   /* yüzde yüz genişlik */
+  margin: 0 !important;     /* kenar boşluklarını sıfırla */
+  border-radius: 0;         /* köşeleri düzleştir (isteğe bağlı) */
+  box-shadow: none;         /* gölgeyi kaldır (isteğe bağlı) */
+  background-image: url('/assets/icon/arkaplan.jpg'); /* arkaplan resmi */
+  background-size: cover;   /* resmi tam kapsasın */
+  background-position: center; /* resmi ortala */       
+   
+}
+
+ion-card-content {
+  padding: 16px;
+}
+
+.custom-item {
+  --background: #c7bfbf;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+  
+}
+
+
+
+
+
+.save-btn {
+  border-radius: 20px;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  margin-top: 16px;
+}
+
+.mood-section {
+  margin: 16px 0;
+
+  h3 {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+
+  .mood-slider {
+    display: flex;
+    overflow-x: auto;
+    gap: 16px;
+    padding: 8px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .mood-item {
+    flex: 0 0 auto;
+    text-align: center;
+    width: 70px;
+    scroll-snap-align: center;
+    border-radius: 50%;
+    padding: 10px;
+    transition: transform 0.2s;
+    background: #c7bfbf;
+    color: #fff;
+  }
+
+  .mood-item.selected {
+    background: #d19628;
+    transform: scale(1.1);
+    
+  }
+  .mood-item.selected img {
+    opacity: 1;
+    
+  }
+
+  .mood-item img {
+    width: 40px;
+    height: 40px;
+    opacity: 0.6;
+  }
+
+  .mood-item p {
+    display: none;
+  }
+}
+
+
+

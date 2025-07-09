@@ -1,0 +1,55 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goHome()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title >Glikoz Girişi</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" background="dark">
+
+  <ion-card class= "full-width-card">
+    <ion-card-content>
+
+      <ion-item class="custom-item">
+        <ion-label position="floating">Glikoz (mg/dL)</ion-label>
+        <ion-input type="number" [(ngModel)]="glucose"></ion-input>
+      </ion-item>
+
+
+      <div class="mood-section">
+        <h3>How do you feel?</h3>
+        <div class="mood-slider">
+          <div
+            class="mood-item"
+            *ngFor="let mood of moods"
+            (click)="selectMood(mood.value)"
+            [class.selected]="mood.value === selectedMood"
+          >
+            <img [src]="mood.image" [alt]="mood.label" />
+            <p>{{ mood.label }}</p>
+          </div>
+        </div>
+      </div>
+
+
+      <ion-item class="custom-item">
+        <ion-label>Meal</ion-label>
+        <ion-select [(ngModel)]="mealType" placeholder="Durum Seçiniz">
+          <ion-select-option value="fasting">Aç</ion-select-option>
+          <ion-select-option value="postprandial">Tok</ion-select-option>
+          <ion-select-option value="random">Rastgele</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-button expand="block" class="save-btn" (click)="saveGlucose()">
+        Kaydet
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

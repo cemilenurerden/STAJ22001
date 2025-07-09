@@ -1,0 +1,53 @@
+<ion-tabs [class.blurred]="fabOpened">
+
+  <ion-tab-bar slot="bottom">
+
+    <ion-tab-button tab="home">
+      <ion-icon name="home-outline"></ion-icon>
+      <ion-label>Home</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="logbook">
+      <ion-icon name="journal-outline"></ion-icon>
+      <ion-label>Logbook</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="notebook">
+      <ion-icon name="create-outline"></ion-icon>
+      <ion-label>Notebook</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="charts">
+      <ion-icon name="bar-chart-outline"></ion-icon>
+      <ion-label>Charts</ion-label>
+    </ion-tab-button>
+
+
+  </ion-tab-bar>
+
+</ion-tabs>
+
+<div class="fab-container">
+  <button class="main-fab" (click)="toggleFab()">
+    <img src="assets/icon/plus1.png" alt="plus" />
+  </button>
+
+  <div class="fab-buttons" *ngIf="fabOpened">
+    <button class="fab-btn" (click)="goToGlucosePage()">
+      <img src="assets/icon/droplet.png" alt="glucose" />
+    </button>
+    <button class="fab-btn" (click)="goToFoodPage()">
+      <img src="assets/icon/food.png" alt="food" />
+    </button>
+    <button class="fab-btn" (click)="goToInsulinPage()">
+      <img src="assets/icon/syringe.png" alt="insulin" />
+    </button>
+    <button class="fab-btn" (click)="goToActivityPage()">
+      <img src="assets/icon/activity.png" alt="activity" />
+    </button>
+  </div>
+</div>
+
+<button *ngIf="fabOpened" class="center-close-btn small-close-btn" (click)="toggleFab()">
+  <img src="assets/icon/multiple.png" alt="close" />
+</button>

@@ -1,0 +1,20 @@
+.full-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  background-color: #bed898; 
+}
+
+.lottie-box {
+  width: 300px;
+  height: 300px;
+}
+
+.slogan {
+  color: srgb(190, 122, 122);
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-top: 16px;
+}

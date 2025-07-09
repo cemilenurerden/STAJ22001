@@ -1,0 +1,124 @@
+.blurred::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.3);
+  z-index: 10; /* Blur sadece arkaplan olacak */
+}
+
+.fab-container {
+  position: fixed;
+  bottom: 30px;
+  left:50%;
+  transform: translateX(-50%);
+  z-index: 11; /* Butonlar blur'un üstünde */
+}
+
+.main-fab {
+  width: 60px;
+  height: 60px;
+  border-radius: 100%;
+  background: rgb(148, 137, 152); /* %50 şeffaflık */
+  border:solid;
+  box-shadow: 0 2px 10px rgba(181, 92, 92, 0.2);
+}
+
+.main-fab img {
+  width: 40px;
+  height: 40px;
+  color-scheme: light;
+}
+
+.fab-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.fab-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: white;
+  border: none;
+  margin: 8px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.fab-btn img {
+  width: 36px;
+  height: 36px;
+}
+
+.center-close-btn {
+  position: fixed;
+  bottom: 15px;         /* ekranın altından 15px yukarıda */
+  left: 50%;            /* ekranın yatayda tam ortası */
+  transform: translateX(-50%);  /* tam ortala */
+  width: 40px;          /* buton boyutu küçük */
+  height: 40px;
+  border-radius: 50%;
+  background: #f4f4f4;  /* arkaplan rengi */
+  border: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  padding: 0;
+  z-index: 9999;        /* diğer butonların üstünde olsun */
+}
+.center-close-btn img {
+  width: 60%;
+  height: 60%;
+}
+
+
+.small-close-btn {
+  position: fixed;
+  bottom: 10px;      /* ekranın altından 10px yukarıda */
+  left: 50%;         /* yatayda ortala */
+  transform: translateX(-50%);
+  width: 40px;       /* küçük boyut */
+  height: 40px;
+  border-radius: 50%;
+  padding: 0;
+  background: #f4f4f4; /* ya da arkaplanını istediğin renk yap */
+  border: none;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+.small-close-btn img {
+  width: 60%; /* ikonu küçült */
+  height: 60%;
+}
+
+ion-content {
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+.full-image {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+ion-tab-bar {
+  height: 70px; /* Default genelde 56px'dir, bunu büyütüyoruz */
+  --padding-bottom: 10px; /* ikonlar ve label tab bar içinde dikey ortalansın */
+  padding: 0 8px;  
+  background-color:  #0e2651;
+}
+ion-tab-button {
+  --color: #565254c1;              /* Pasif renk */
+  --color-selected: #000000;  /* Seçili tab rengi */
+  font-size: 14px;
+  padding: 6px;
+  border-radius: 10px;
+  //background-color: rgba(157, 143, 220, 0.373);
+  fill:none;
+}
+ion-tabs{
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+}

@@ -1,0 +1,109 @@
+
+.chart-wrapper {
+  overflow-x: auto;   // Yatay scroll aktif
+  display: block;
+  width: 100%;
+}
+
+canvas {
+  min-width: 800px;  // Grafik genişliği min 800px olsun
+}
+.searchBarr{
+ padding-bottom: 10px;
+ padding-top:0px;
+ background: #ebecf0;
+ 
+}
+.searchBar {
+  margin-top: 20px;
+  border-radius: 20px;   // Köşe yuvarlama
+  height:auto;
+  
+}
+//menu butonu aşağı indirmek için
+ion-menu-button{
+  margin-top: 20px;
+  color: rgb(7, 7, 8);
+}
+
+//grafik düzeni için
+.toOrganise {
+  width: 500px;
+  max-width: 800px;   // Maksimum genişlik
+  margin: 0px auto;     // Ortala
+  border-radius: 8px; // Köşe yuvarlama
+  box-shadow: 0 4px 10px rgba(0,0,0,0.6); // Hafif gölge
+  
+}
+.connectingToDevice{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px; // Ekranın tamamını kapla
+  background-image: url("/assets/icon/arkaplan.jpg");
+  box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;
+
+}
+
+
+.connect-button{
+  border-radius: 20px;
+  font-size: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  height: 50px;
+  width:100px;
+  margin: 0 auto; // Ortala
+  fill: none;
+  
+  font-size: 1em;
+}
+.text{
+  font-size: 17px;
+  color: rgb(14, 15, 13);
+  text-align: center;
+  margin-top: 10px;
+  font-style: italic;
+}
+ion-title{
+  background-color: #c3d5f8;
+  
+}
+
+.ion-padding{
+ margin:0px;
+ padding:0px;
+}
+ion-content{
+  --background:#ebecf0;
+}
+
+ion-header{
+  box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;
+  
+}
+
+.eNabizButton {
+  padding: 0 !important;
+  margin-right: 10px !important;
+  min-width: unset;
+  min-height: unset;
+}
+
+.eNabizButton img {
+  width: auto;
+  height: 60px;
+  border-radius:15px;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  background-color: white;
+  border: 1px solid #ccc;
+}
+@media (max-width: 400px) {
+  ion-button.eNabizButton img {
+    width: 100px;
+    height: 30px;
+  }
+}

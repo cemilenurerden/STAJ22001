@@ -1,0 +1,87 @@
+<ion-menu side="start" contentId="main-content">
+  <ion-header>
+  <ion-toolbar>
+    <ion-title>Menü</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div style="text-align: center; padding: 16px; box-shadow:4px 4px 6px rgba(0, 0, 0, 0.25);">
+    <h1 style="font-style: italic;">Diabetes Touch</h1>
+  </div>
+
+  <ion-list>
+    <ion-item routerLink="/settings">
+      <ion-icon name="settings" slot="start"></ion-icon>
+      <ion-label>Ayarlar</ion-label>
+    </ion-item>
+    <ion-item routerLink="/reports">
+      <ion-icon name="document-attach" slot="start"></ion-icon>
+      <ion-label>
+        <h3>Raporlarım</h3>
+        <p>Data, guidelines and trends in PDF</p>
+      </ion-label>
+    </ion-item>
+    <ion-item routerLink="/user-guide">
+      <ion-icon name="information-circle" slot="start"></ion-icon>
+      <ion-label>
+        <h3>Kullanım Klavuzu</h3>
+      </ion-label>
+    </ion-item>
+    <ion-item routerLink="/contact-us">
+      <ion-icon name="chatbubble" slot="start"></ion-icon>
+      <ion-label>
+        <h3>Bize Ulaşın</h3>
+      </ion-label>
+    </ion-item>
+    <ion-item routerLink="/about">
+      <ion-icon name="information-circle" slot="start"></ion-icon>
+      <ion-label>
+        <h3>Hakkımda</h3>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
+</ion-menu>
+
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button autoHide="false"></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title>&nbsp;</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear" class="eNabizButton" (click)="eNabizClick()">
+        <img src="assets/icon/e_nabız.png" alt="eNAbiz"/>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<div class="searchBarr">
+  <ion-searchbar class="searchBar" color="dark" placeholder="Dark" ></ion-searchbar>
+</div>
+
+<ion-content id="main-content" class="ion-padding">
+
+  <ion-card class="toOrganise">
+    <ion-card-content>
+      <div style="overflow-x: auto;">
+        <canvas #lineCanvas></canvas>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="connectingToDevice">
+    <ion-card-content>
+     <h3 class="text">Cihazınızı buradan bağlayabilirsiniz.</h3><br>
+      <ion-button class="connect-button" color="light" text="dark">
+        Cihazı Bağla
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
+
