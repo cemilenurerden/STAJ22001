@@ -14,14 +14,5 @@ export class ChartsPage implements OnInit {
   ngOnInit() {
   }
 
-  onChartsClick(event: Event) {
-   event.preventDefault(); // Sayfaya yönlenmeyi engeller
-
-   this.alertController.create({
-    header: 'Premium Özellik',
-    message: 'Bu alana sadece premium kullanıcılar erişebilir.',
-    buttons: ['Tamam']
-  }).then(alert => alert.present());
-}
 
 }

@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { AlertController } from '@ionic/angular';
+
 
 @Component({
   selector: 'app-tabs',
@@ -10,7 +12,8 @@ import { Router } from '@angular/router';
 export class TabsPage implements OnInit {
   fabOpened = false;
 
-  constructor(private router: Router) { }
+  constructor(private router: Router,
+    private alertController: AlertController) { }
 
   toggleFab() {
     this.fabOpened = !this.fabOpened;
@@ -31,6 +34,16 @@ export class TabsPage implements OnInit {
   goToActivityPage() {
     this.router.navigate(['/activity']);
   }
+
+    onChartsClick(event: Event) {
+   event.preventDefault(); // Sayfaya yönlenmeyi engeller
+
+   this.alertController.create({
+    header: 'Premium Özellik',
+    message: 'Bu alana sadece premium kullanıcılar erişebilir.',
+    buttons: ['Tamam']
+  }).then(alert => alert.present());
+}
 
   ngOnInit() {
   }

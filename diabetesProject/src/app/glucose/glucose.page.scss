@@ -1,9 +1,17 @@
 
 ion-title{
-  background-color: #7d7575;
-  
-
+  font-size: 20px;
+  font-weight: bold;
+  background-color: #2b3a58 !important;
 }
+
+ion-toolbar {
+  --min-height: 70px; /* varsayılan genelde 56px olur, büyütmek için artır */
+  background-color: #2b3a58 !important;
+  color: rgba(255, 255, 255, 0.855);
+  text-size-adjust: 8px;
+}
+
 ion-card {
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
   border-radius:0;
@@ -17,19 +25,20 @@ ion-card {
 
 
 .full-width-card {
-  width: 100% !important;   /* yüzde yüz genişlik */
+  width: 100vw !important;   /* yüzde yüz genişlik */
   margin: 0 !important;     /* kenar boşluklarını sıfırla */
   border-radius: 0;         /* köşeleri düzleştir (isteğe bağlı) */
   box-shadow: none;         /* gölgeyi kaldır (isteğe bağlı) */
-  background-image: url('/assets/icon/arkaplan.jpg'); /* arkaplan resmi */
+  //background-image: url('/assets/icon/arkaplan.jpg'); /* arkaplan resmi */
   background-size: cover;   /* resmi tam kapsasın */
   background-position: center; /* resmi ortala */       
+  background-color: #ebecf0;
+  margin: 0px 10px 0px 5px;
+  padding:0px 10px 0px 5px;
    
 }
 
-ion-card-content {
-  padding: 16px;
-}
+
 
 .custom-item {
   --background: #c7bfbf;
@@ -45,7 +54,7 @@ ion-card-content {
 
 .save-btn {
   border-radius: 20px;
-  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --background: rgb(82, 93, 125);
   color: #fff;
   box-shadow: 0 4px 10px rgba(0,0,0,0.2);
   margin-top: 16px;
@@ -101,7 +110,7 @@ ion-card-content {
   .mood-item p {
     display: none;
   }
+  
 }
-
 
 

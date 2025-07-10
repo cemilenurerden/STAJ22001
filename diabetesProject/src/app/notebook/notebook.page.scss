@@ -1,6 +1,7 @@
 ion-button {
   font-size: 14px;
   padding: 6px 12px;
+  
 }
 ion-textarea {
   margin-bottom: 10px;
@@ -8,4 +9,15 @@ ion-textarea {
 
 .edit_color{
     background-color: rgba(179, 189, 33, 0.877);
+}
+
+.noteButton{
+  --background: rgb(8, 90, 93);
+}
+.note{
+  color: rgb(8, 90, 93);
+}
+
+.noteText{
+  color: rgb(8, 90, 93);
 }

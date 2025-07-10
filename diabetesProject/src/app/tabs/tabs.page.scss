@@ -19,9 +19,10 @@
   width: 60px;
   height: 60px;
   border-radius: 100%;
-  background: rgb(148, 137, 152); /* %50 şeffaflık */
+  background: #948733; /* %50 şeffaflık */
   border:solid;
-  box-shadow: 0 2px 10px rgba(181, 92, 92, 0.2);
+  box-shadow: 0 2px 10px rgba(181, 92, 92, 0.7);
+  border-color: #6f6839;
 }
 
 .main-fab img {
@@ -81,7 +82,7 @@
   height: 40px;
   border-radius: 50%;
   padding: 0;
-  background: #f4f4f4; /* ya da arkaplanını istediğin renk yap */
+  background: #f4f0ed; /* ya da arkaplanını istediğin renk yap */
   border: none;
   box-shadow: 0 2px 5px rgba(0,0,0,0.3);
 }
@@ -108,7 +109,7 @@ ion-tab-bar {
   height: 70px; /* Default genelde 56px'dir, bunu büyütüyoruz */
   --padding-bottom: 10px; /* ikonlar ve label tab bar içinde dikey ortalansın */
   padding: 0 8px;  
-  background-color:  #0e2651;
+  background-color: rgb(183, 179, 179);
 }
 ion-tab-button {
   --color: #565254c1;              /* Pasif renk */
@@ -116,7 +117,7 @@ ion-tab-button {
   font-size: 14px;
   padding: 6px;
   border-radius: 10px;
-  //background-color: rgba(157, 143, 220, 0.373);
+  background-color:rgb(183, 179, 179);
   fill:none;
 }
 ion-tabs{

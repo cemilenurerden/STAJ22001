@@ -1,7 +1,9 @@
-<ion-header>
+<ion-header class="head">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home"></ion-back-button>
+      <ion-button [routerLink]="['/tabs/home']" fill="clear">
+        <img src="/assets/icon/arrow-left.png" alt="Geri" style="width: 24px; height: 24px;" />
+      </ion-button>
     </ion-buttons>
     <ion-title>Logbook</ion-title>
   </ion-toolbar>

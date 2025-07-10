@@ -6,19 +6,11 @@
     </ion-title>
     <ion-buttons slot="end">
       <ion-button fill="clear" size="small" (click)="showInput = !showInput">
-        <ion-icon name="add-outline"></ion-icon>
-        Not Ekle
+        <ion-icon class="note" name="add-outline"></ion-icon>
+        <p class="noteText">Not Ekle</p>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
-  <!-- <ion-toolbar>
-    <ion-title>Notlarım</ion-title>
-    <ion-buttons slot="end">
-      <ion-button size="small" (click)="showInput = !showInput">
-        Not Ekle
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar> -->
 </ion-header>
 
 <ion-content class="ion-padding">
@@ -30,7 +22,7 @@
       [(ngModel)]="noteInput"
       autoGrow="true">
     </ion-textarea>
-    <ion-button expand="block" (click)="addNote()">Kaydet</ion-button>
+    <ion-button class="noteButton" expand="block" (click)="addNote()">Kaydet</ion-button>
   </div>
 
   <ion-searchbar [(ngModel)]="searchTerm" placeholder="Notlarda ara..."></ion-searchbar>

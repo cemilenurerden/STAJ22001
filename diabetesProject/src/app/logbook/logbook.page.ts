@@ -24,7 +24,5 @@ export class LogbookPage implements OnInit {
   ngOnInit() {
   }
 
-  goHome(){
-    this.navCtrl.navigateRoot('/tabs/home');
-  }
+  
 }

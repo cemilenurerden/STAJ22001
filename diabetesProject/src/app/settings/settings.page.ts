@@ -17,7 +17,7 @@ export class SettingsPage implements OnInit {
     const lang = event.detail.value;
     console.log('Seçilen dil:', lang);
     this.translate.use(lang);  // Seçilen dili uygula
-    // İstersen storage’a da yazabilirsin ki kalıcı olsun
+    // İsteren storage’a da yazabilirsin ki kalıcı olsun
     // localStorage.setItem('appLanguage', lang);
   }
 
