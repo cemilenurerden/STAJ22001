@@ -1,63 +1,81 @@
-<ion-header class="menu">
+<ion-header>
   <ion-toolbar>
     <ion-title>İnsülin Girişi</ion-title>
+    <ion-buttons slot="start">
+      <ion-button (click)="goHome()">
+        <img src="/assets/icon/arrow-left.png" alt="">
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
 
-  <!-- Hızlı Etkili -->
   <ion-card>
     <ion-card-header>
-      <ion-card-title>Hızlı Etkili</ion-card-title>
+      <ion-card-title style="font-size: medium;text-align: center; color: darkslategrey;">İnsülin Girişi</ion-card-title>
     </ion-card-header>
     <ion-card-content>
-      <ion-item>
-        <ion-label position="stacked">İnsülin Türü</ion-label>
-        <ion-select [(ngModel)]="rapidInsulin" interface="popover" placeholder="Seçiniz">
-          <ion-select-option *ngFor="let option of rapidOptions" [value]="option">{{ option }}</ion-select-option>
-        </ion-select>
-      </ion-item>
+      
+      <!-- Hızlı Etkili Bölümü -->
+      <div style="margin-bottom: 20px;">
+        <h3 style="font-size: small; color: darkslategrey; margin-bottom: 10px;">Hızlı Etkili</h3>
+        <ion-item>
+          <ion-label position="stacked">İnsülin Türü</ion-label>
+          <ion-select [(ngModel)]="rapidInsulin" interface="popover" placeholder="Seçiniz">
+            <ion-select-option *ngFor="let option of rapidOptions" [value]="option">{{ option }}</ion-select-option>
+          </ion-select>
+        </ion-item>
 
-      <ion-item>
-        <ion-label position="stacked">Doz (Ünite)</ion-label>
-        <ion-input type="number" [(ngModel)]="rapidDose"></ion-input>
-      </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Doz (Ünite)</ion-label>
+          <ion-input type="number" [(ngModel)]="rapidDose"></ion-input>
+        </ion-item>
 
-      <ion-item>
-        <ion-label position="stacked">Uygulama Bölgesi</ion-label>
-        <ion-select [(ngModel)]="rapidRegion" interface="popover" placeholder="Seçiniz">
-          <ion-select-option *ngFor="let region of regions" [value]="region">{{ region }}</ion-select-option>
-        </ion-select>
-      </ion-item>
-    </ion-card-content>
-  
+        <ion-item>
+          <ion-label position="stacked">Uygulama Bölgesi</ion-label>
+          <ion-select [(ngModel)]="rapidRegion" interface="popover" placeholder="Seçiniz">
+            <ion-select-option *ngFor="let region of regions" [value]="region">{{ region }}</ion-select-option>
+          </ion-select>
+        </ion-item>
 
-  <!-- Kısa Etkili -->
-  
-    <h1>Kısa Etkili</h1>
-    <ion-card-content>
-      <ion-item>
-        <ion-label position="stacked">İnsülin Türü</ion-label>
-        <ion-select [(ngModel)]="shortInsulin" interface="popover" placeholder="Seçiniz">
-          <ion-select-option *ngFor="let option of shortOptions" [value]="option">{{ option }}</ion-select-option>
-        </ion-select>
-      </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Öğün Seçin</ion-label>
+          <ion-select [(ngModel)]="rapidMealTiming" interface="popover" placeholder="Seçiniz">
+            <ion-select-option *ngFor="let time of mealTimes" [value]="time">{{ time }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
 
-      <ion-item>
-        <ion-label position="stacked">Doz (Ünite)</ion-label>
-        <ion-input type="number" [(ngModel)]="shortDose"></ion-input>
-      </ion-item>
+      <!-- Ayırıcı çizgi -->
+      <ion-item-divider></ion-item-divider>
 
-      <ion-item>
-        <ion-label position="stacked">Uygulama Bölgesi</ion-label>
-        <ion-select [(ngModel)]="shortRegion" interface="popover" placeholder="Seçiniz">
-          <ion-select-option *ngFor="let region of regions" [value]="region">{{ region }}</ion-select-option>
-        </ion-select>
-      </ion-item>
+      <!-- Kısa Etkili Bölümü -->
+      <div style="margin-top: 20px;">
+        <h3 style="font-size: small; color: darkslategrey; margin-bottom: 10px;">Kısa Etkili</h3>
+        <ion-item>
+          <ion-label position="stacked">İnsülin Türü</ion-label>
+          <ion-select [(ngModel)]="shortInsulin" interface="popover" placeholder="Seçiniz">
+            <ion-select-option *ngFor="let option of shortOptions" [value]="option">{{ option }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Doz (Ünite)</ion-label>
+          <ion-input type="number" [(ngModel)]="shortDose"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Uygulama Bölgesi</ion-label>
+          <ion-select [(ngModel)]="shortRegion" interface="popover" placeholder="Seçiniz">
+            <ion-select-option *ngFor="let region of regions" [value]="region">{{ region }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
     </ion-card-content>
   </ion-card>
 
-  <ion-button expand="block" color="primary" (click)="saveInsulin()">Kaydet</ion-button>
+  <ion-button expand="block" (click)="saveInsulin()">Kaydet</ion-button>
 </ion-content>
 

@@ -2,12 +2,12 @@
   <ion-toolbar>
     <ion-title>
       <ion-icon slot="end" name="document-text-outline" style="margin-right: 8px;"></ion-icon>
-      Notlarım
+      {{ 'MY_NOTES' | translate }}
     </ion-title>
     <ion-buttons slot="end">
       <ion-button fill="clear" size="small" (click)="showInput = !showInput">
         <ion-icon class="note" name="add-outline"></ion-icon>
-        <p class="noteText">Not Ekle</p>
+        <p class="noteText">{{ 'ADD_NOTE' | translate }}</p>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
@@ -22,15 +22,15 @@
       [(ngModel)]="noteInput"
       autoGrow="true">
     </ion-textarea>
-    <ion-button class="noteButton" expand="block" (click)="addNote()">Kaydet</ion-button>
+    <ion-button class="noteButton" expand="block" (click)="addNote()">{{ 'SAVE_NOTE' | translate }}</ion-button>
   </div>
 
   <ion-searchbar [(ngModel)]="searchTerm" placeholder="Notlarda ara..."></ion-searchbar>
 
   <ion-segment [(ngModel)]="filterType">
-    <ion-segment-button value="all">Tüm Notlar</ion-segment-button>
-    <ion-segment-button value="today">Bugün</ion-segment-button>
-    <ion-segment-button value="week">Bu Hafta</ion-segment-button>
+    <ion-segment-button value="all">{{ 'ALL_NOTES' | translate }}</ion-segment-button>
+    <ion-segment-button value="today">{{ 'TODAY' | translate }}</ion-segment-button>
+    <ion-segment-button value="week">{{ 'THIS_WEEK' | translate }}</ion-segment-button>
   </ion-segment>
   <!-- Not listesi -->
   <ion-list>
@@ -43,9 +43,9 @@
       </ion-item>
 
       <ion-item-options side="end">
-        <ion-item-option color="danger" (click)="deleteNote(i)">Sil</ion-item-option>
+        <ion-item-option color="danger" (click)="deleteNote(i)">{{ 'DELETE' | translate }}</ion-item-option>
         <ion-item-option class="edit_color"(click)="toggleEdit(i)">
-          {{ note.editing ? 'Kaydet' : 'Düzenle' }}
+          {{ note.editing ? ('SAVE' | translate) : ('EDIT' | translate) }}
         </ion-item-option>
       </ion-item-options>
     </ion-item-sliding>

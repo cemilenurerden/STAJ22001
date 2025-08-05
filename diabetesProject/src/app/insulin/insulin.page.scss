@@ -1,3 +1,34 @@
-.menu{
-  background-color: rgb(19, 207, 91);
+ion-toolbar {
+  --min-height: 70px; /* varsayılan genelde 56px olur, büyütmek için artır */
+  --background: #2b3a58 !important;
+  color: rgba(255, 255, 255, 0.855);
+  text-size-adjust: 8px;
+}
+
+ion-title{
+ padding-top: 10px;
+}
+
+ion-content {
+  --background: #f2f2f7; // açık gri arka plan
+  padding: 16px;
+}
+
+ion-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+
+// Focus durumunda da gri olmasın
+ion-item:focus-within {
+  --background: transparent;
+}
+
+.button-native::after {
+  background-color: rgb(82, 93, 125);
+}
+
+.button-inner{
+  --background-color: #2b3a58;
 }

@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { NavController } from '@ionic/angular';
-
-
+import { NavController, ToastController } from '@ionic/angular';
+import { GlucoseService, GlucoseEntry } from '../service/glucose.service';
 
 @Component({
   selector: 'app-glucose',
@@ -10,7 +9,6 @@ import { NavController } from '@ionic/angular';
   standalone: false,
 })
 export class GlucosePage implements OnInit {
-
   glucose!: number;
   mealType: string = '';
   selectedMood: string | null = null;
@@ -23,44 +21,41 @@ export class GlucosePage implements OnInit {
     { label: 'Neutral', value: 'neutral', image: 'assets/icon/neutral.png' }
   ];
 
-  constructor(private navCtrl: NavController) {}
+  constructor(
+    private navCtrl: NavController,
+    private glucoseService: GlucoseService,
+    private toastController: ToastController
+  ) {}
 
   selectMood(value: string) {
     this.selectedMood = value;
-    console.log('Seçilen mood:', value);
   }
 
-  saveGlucose() {
+  async saveGlucose() {
     if (!this.glucose || this.glucose < 40 || this.glucose > 500) {
-      alert('Geçerli bir kan şekeri değeri girin (40-500 mg/dL).');
+      const toast = await this.toastController.create({
+        message: 'Geçerli bir kan şekeri değeri girin (40-500 mg/dL).',
+        duration: 2000,
+        color: 'danger'
+      });
+      toast.present();
       return;
     }
 
-    const entry = {
+    const entry: GlucoseEntry = {
       glucose: this.glucose,
       mealType: this.mealType,
-      mood:this.selectMood,
-      createdAt: new Date().toISOString()  // Kaydetme anındaki tarih
+      mood: this.selectedMood,
+      createdAt: new Date().toISOString()
     };
 
-    const stored = localStorage.getItem('glucose_entries');
-    const entries = stored ? JSON.parse(stored) : [];
-    entries.push(entry);
-    localStorage.setItem('glucose_entries', JSON.stringify(entries));
-
+    this.glucoseService.saveEntry(entry);
     this.navCtrl.navigateRoot('/logbook');
   }
 
-  ngOnInit() {
-  }
+  ngOnInit() {}
 
-  goHome(){
+  goHome() {
     this.navCtrl.navigateRoot('/tabs/home');
   }
-  
-  
-
-  
 }
-  
-

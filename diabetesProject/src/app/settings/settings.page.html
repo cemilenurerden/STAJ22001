@@ -1,21 +1,61 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>settings</ion-title>
+    <ion-buttons slot="start">
+      <ion-button (click)="goHome()">
+        <img src="/assets/icon/arrow-left.png" style="height: 24px;" />
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ 'SETTINGS' | translate }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
-
 <ion-content class="ion-padding">
-
   <ion-list>
+    <!-- Dil Seçimi -->
     <ion-item>
-      <ion-label>Dil Seçimi</ion-label>
-        <ion-select placeholder="Dil seçiniz" (ionChange)="changeLanguage($event)">
-        <ion-select-option value="tr">Türkçe</ion-select-option>
-        <ion-select-option value="en">İngilizce</ion-select-option>
-        <ion-select-option value="de">Almanca</ion-select-option>
+      <ion-label>{{ 'SELECT_LANGUAGE' | translate }}</ion-label>
+      <ion-select [value]="selectedLanguage" (ionChange)="changeLanguage($event)">
+        <ion-select-option value="tr">{{ 'TURKISH' | translate }}</ion-select-option>
+        <ion-select-option value="en">{{ 'ENGLISH' | translate }}</ion-select-option>
+        <ion-select-option value="de">{{ 'GERMAN' | translate }}</ion-select-option>
       </ion-select>
     </ion-item>
-  </ion-list>
 
+    <!-- Karanlık Mod -->
+    <ion-item>
+      <ion-label>{{ 'DARK_MODE' | translate }}</ion-label>
+      <ion-toggle 
+        [checked]="themeSettings.isDarkMode" 
+        (ionChange)="toggleDarkMode($event)">
+      </ion-toggle>
+    </ion-item>
+
+    <!-- Font Boyutu -->
+    <ion-item>
+      <ion-label>{{ 'FONT_SIZE' | translate }}</ion-label>
+      <ion-select [value]="themeSettings.fontSize" (ionChange)="changeFontSize($event)">
+        <ion-select-option value="small">{{ 'SMALL' | translate }}</ion-select-option>
+        <ion-select-option value="medium">{{ 'MEDIUM' | translate }}</ion-select-option>
+        <ion-select-option value="large">{{ 'LARGE' | translate }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Renk Teması -->
+    <ion-item>
+      <ion-label>{{ 'COLOR_THEME' | translate }}</ion-label>
+      <ion-select [value]="themeSettings.colorTheme" (ionChange)="changeColorTheme($event)">
+        <ion-select-option value="blue">{{ 'BLUE' | translate }}</ion-select-option>
+        <ion-select-option value="green">{{ 'GREEN' | translate }}</ion-select-option>
+        <ion-select-option value="purple">{{ 'PURPLE' | translate }}</ion-select-option>
+        <ion-select-option value="orange">{{ 'ORANGE' | translate }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Veri Dışa Aktarma -->
+    <ion-item button (click)="showExportOptions()">
+      <ion-icon name="download-outline" slot="start"></ion-icon>
+      <ion-label>{{ 'EXPORT_DATA' | translate }}</ion-label>
+      <ion-icon name="chevron-forward" slot="end"></ion-icon>
+    </ion-item>
+  </ion-list>
 </ion-content>

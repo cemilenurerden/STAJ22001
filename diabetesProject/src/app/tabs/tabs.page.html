@@ -4,22 +4,22 @@
 
     <ion-tab-button tab="home">
       <ion-icon name="home-outline"></ion-icon>
-      <ion-label>Anasayfa</ion-label>
+      <ion-label>{{ 'TAB_HOME' | translate }}</ion-label>
     </ion-tab-button>
 
     <ion-tab-button tab="logbook">
       <ion-icon name="journal-outline"></ion-icon>
-      <ion-label>Günlük</ion-label>
+      <ion-label>{{ 'TAB_LOGBOOK' | translate }}</ion-label>
     </ion-tab-button>
 
     <ion-tab-button tab="notebook">
       <ion-icon name="create-outline"></ion-icon>
-      <ion-label>Not Defteri</ion-label>
+      <ion-label>{{ 'TAB_NOTEBOOK' | translate }}</ion-label>
     </ion-tab-button>
 
     <ion-tab-button tab="charts" (click)="onChartsClick($event)">
       <ion-icon name="bar-chart-outline"></ion-icon>
-      <ion-label>Grafikler</ion-label>
+      <ion-label>{{ 'TAB_CHARTS' | translate }}</ion-label>
     </ion-tab-button>
 
 
@@ -37,13 +37,13 @@
     <button class="fab-btn" (click)="goToGlucosePage()">
       <img src="assets/icon/droplet.png" alt="glucose" />
     </button>
-    <button class="fab-btn" (click)="goToFoodPage()">
+    <button class="fab-btn" (click)="goToFoodPage($event)">
       <img src="assets/icon/food.png" alt="food" />
     </button>
     <button class="fab-btn" (click)="goToInsulinPage()">
       <img src="assets/icon/syringe.png" alt="insulin" />
     </button>
-    <button class="fab-btn" (click)="goToActivityPage()">
+    <button class="fab-btn" (click)="goToActivityPage($event)">
       <img src="assets/icon/activity.png" alt="activity" />
     </button>
   </div>

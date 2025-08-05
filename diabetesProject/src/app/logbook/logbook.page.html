@@ -1,29 +1,86 @@
-<ion-header class="head">
+<ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-button [routerLink]="['/tabs/home']" fill="clear">
         <img src="/assets/icon/arrow-left.png" alt="Geri" style="width: 24px; height: 24px;" />
       </ion-button>
     </ion-buttons>
-    <ion-title>Logbook</ion-title>
+    <ion-title>Günlüğüm</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
   <ion-list>
-    <ion-item-sliding *ngFor="let entry of entries; let i = index">
-      <ion-item lines="full" class="log-entry">
+    <ion-item-sliding *ngFor="let entry of allEntries; let i = index">
+      <ion-item lines="full" class="log-entry" [ngClass]="{'glucose-entry': entry.type === 'glucose', 'insulin-entry': entry.type === 'insulin'}">
         <ion-label>
-          <h2 class="entry-date">{{ entry.createdAt | date: 'short' }}</h2>
-          <p class="entry-text">🧪 Glucose: <strong>{{ entry.glucose }} mg/dL</strong></p>
-          <p class="entry-text">🍽️ Meal: {{ entry.mealType }}</p>
-          <p class="entry-text" *ngIf="entry.mood">🙂 Mood: {{ entry.mood }}</p>
+          <div class="entry-header">
+            <h2 class="entry-date">{{ entry.createdAt | date: 'short' }}</h2>
+            <div class="entry-type-badge" [ngClass]="{'glucose-badge': entry.type === 'glucose', 'insulin-badge': entry.type === 'insulin'}">
+              {{ entry.type === 'glucose' ? '🧪 Glucose' : '💉 Insulin' }}
+            </div>
+          </div>
+          
+          <!-- Glucose Entry -->
+          <div *ngIf="entry.type === 'glucose'" class="glucose-content">
+            <div class="data-row">
+              <span class="data-label">📊 Değer:</span>
+              <span class="data-value glucose-value">{{ entry.glucose }} mg/dL</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">🍽️ Öğün:</span>
+              <span class="data-value">{{ entry.mealType }}</span>
+            </div>
+            <div class="data-row" *ngIf="entry.mood">
+              <span class="data-label">😊 Ruh Hali:</span>
+              <span class="data-value">{{ entry.mood }}</span>
+            </div>
+          </div>
+
+          <!-- Insulin Entry -->
+          <div *ngIf="entry.type === 'insulin'" class="insulin-content">
+            <div *ngIf="entry.rapidInsulin" class="insulin-section">
+              <div class="insulin-type-label">⚡ Hızlı Etkili</div>
+              <div class="data-row">
+                <span class="data-label">💉 Tür:</span>
+                <span class="data-value">{{ entry.rapidInsulin }}</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">📏 Doz:</span>
+                <span class="data-value insulin-dose">{{ entry.rapidDose }} units</span>
+              </div>
+              <div class="data-row" *ngIf="entry.rapidRegion">
+                <span class="data-label">📍 Bölge:</span>
+                <span class="data-value">{{ entry.rapidRegion }}</span>
+              </div>
+              <div class="data-row" *ngIf="entry.rapidMealTiming">
+                <span class="data-label">⏰ Zaman:</span>
+                <span class="data-value">{{ entry.rapidMealTiming }}</span>
+              </div>
+            </div>
+            
+            <div *ngIf="entry.shortInsulin" class="insulin-section">
+              <div class="insulin-type-label">⏳ Kısa Etkili</div>
+              <div class="data-row">
+                <span class="data-label">💉 Tür:</span>
+                <span class="data-value">{{ entry.shortInsulin }}</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">📏 Doz:</span>
+                <span class="data-value insulin-dose">{{ entry.shortDose }} units</span>
+              </div>
+              <div class="data-row" *ngIf="entry.shortRegion">
+                <span class="data-label">📍 Bölge:</span>
+                <span class="data-value">{{ entry.shortRegion }}</span>
+              </div>
+            </div>
+          </div>
         </ion-label>
       </ion-item>
 
       <ion-item-options side="end">
-        <ion-item-option color="danger" expandable (click)="deleteEntry(i)">
-          Sil
+        <ion-item-option color="danger" expandable (click)="deleteEntry(i, entry.type)">
+          🗑️ Sil
         </ion-item-option>
       </ion-item-options>
     </ion-item-sliding>

@@ -2,10 +2,10 @@
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-button (click)="goHome()">
-        <ion-icon name="arrow-back-outline"></ion-icon>
+        <img src="/assets/icon/arrow-left.png" alt="">
       </ion-button>
     </ion-buttons>
-    <ion-title >Glikoz Girişi</ion-title>
+    <ion-title style="font-size:medium;">{{ 'GLUCOSE_ENTRY' | translate }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -15,13 +15,13 @@
     <ion-card-content>
 
       <ion-item class="custom-item">
-        <ion-label position="floating">Glikoz (mg/dL)</ion-label>
+        <ion-label position="floating">{{ 'GLUCOSE_LABEL' | translate }}</ion-label>
         <ion-input type="number" [(ngModel)]="glucose"></ion-input>
       </ion-item>
 
 
       <div class="mood-section">
-        <h3>How do you feel?</h3>
+        <h3 style="color: rgb(37, 115, 9) ;">{{ 'MOOD_QUESTION' | translate }}</h3>
         <div class="mood-slider">
           <div
             class="mood-item"
@@ -37,16 +37,16 @@
 
 
       <ion-item class="custom-item">
-        <ion-label>Meal</ion-label>
+        <ion-label>{{ 'MEAL_STATE' | translate }}</ion-label>
         <ion-select [(ngModel)]="mealType" placeholder="Durum Seçiniz">
-          <ion-select-option value="fasting">Aç</ion-select-option>
-          <ion-select-option value="postprandial">Tok</ion-select-option>
-          <ion-select-option value="random">Rastgele</ion-select-option>
+          <ion-select-option value="aç">{{ 'FASTING' | translate }}</ion-select-option>
+          <ion-select-option value="tok">{{ 'FULL' | translate }}</ion-select-option>
+          <ion-select-option value="rastgele">{{ 'RANDOM' | translate }}</ion-select-option>
         </ion-select>
       </ion-item>
 
       <ion-button expand="block" class="save-btn" (click)="saveGlucose()">
-        Kaydet
+        {{ 'SAVE_BUTTON' | translate }}
       </ion-button>
 
     </ion-card-content>

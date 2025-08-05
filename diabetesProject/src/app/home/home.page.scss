@@ -8,18 +8,21 @@
 canvas {
   min-width: 800px;  // Grafik genişliği min 800px olsun
 }
+
 .searchBarr{
  padding-bottom: 10px;
  padding-top:0px;
  background: #ebecf0;
  
 }
+
 .searchBar {
   margin-top: 20px;
   border-radius: 20px;   // Köşe yuvarlama
   height:auto;
   
 }
+
 //menu butonu aşağı indirmek için
 ion-menu-button{
   margin-top: 20px;
@@ -27,15 +30,82 @@ ion-menu-button{
   
 }
 
+// Günlük Özet
+.daily-summary {
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  
+  ion-card-header {
+    padding-bottom: 4px; // 8px'den 4px'e düşürdüm
+    padding-top: 12px; // Üst padding ekledim
+  }
+  
+  ion-card-title {
+    font-size: 16px; // 18px'den 16px'e düşürdüm
+    font-weight: 600;
+    margin: 0;
+  }
+  
+  ion-card-subtitle {
+    font-size: 12px; // 14px'den 12px'e düşürdüm
+    color: #666;
+  }
+}
+
+.summary-stats {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 0; // 16px'den 8px'e düşürdüm
+  flex-direction: row; // Yan yana kalması için
+}
+
+.stat-item {
+  text-align: center;
+  flex: 1;
+  
+  .stat-value {
+    display: block;
+    font-size: 20px; // 24px'den 20px'e düşürdüm
+    font-weight: 700;
+    color: #2b3a58;
+    margin-bottom: 2px; // 4px'den 2px'e düşürdüm
+  }
+  
+  .stat-label {
+    display: block;
+    font-size: 10px; // 12px'den 10px'e düşürdüm
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
 //grafik düzeni için
 .toOrganise {
   width: 500px;
   max-width: 800px;   // Maksimum genişlik
   margin: 0px auto;     // Ortala
-  border-radius: 8px; // Köşe yuvarlama
+  border-radius: 16px; // Köşe yuvarlama
   box-shadow: 0 4px 10px rgba(0,0,0,0.6); // Hafif gölge
+  margin-bottom: 20px;
   
+  ion-card-header {
+    padding-bottom: 8px;
+  }
+  
+  ion-card-title {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  
+  ion-card-subtitle {
+    font-size: 14px;
+    color: #666;
+  }
 }
+
 .connectingToDevice{
   display: flex;
   justify-content: center;
@@ -43,9 +113,8 @@ ion-menu-button{
   height: 200px; // Ekranın tamamını kapla
   background-image: url("/assets/icon/arkaplan3.jpeg");
   box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;
-
+  border-radius: 16px;
 }
-
 
 .connect-button{
   border-radius: 20px;
@@ -61,6 +130,7 @@ ion-menu-button{
   
   font-size: 1em;
 }
+
 .text{
   font-size: 17px;
   color: rgb(251, 252, 250);
@@ -68,6 +138,7 @@ ion-menu-button{
   margin-top: 10px;
   font-style: italic;
 }
+
 ion-title{
   background-color: #2b3a58;
   
@@ -77,6 +148,7 @@ ion-title{
  margin:0px;
  padding:0px;
 }
+
 ion-content{
   --background:#ebecf0;
 }
@@ -102,12 +174,50 @@ ion-header{
   background-color: white;
   border: 1px solid #ccc;
 }
+
+// Grafik butonları
+.chart-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  justify-content: center;
+}
+
+.chart-buttons ion-button {
+  --border-radius: 8px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.chart-buttons ion-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
 @media (max-width: 400px) {
   ion-button.eNabizButton img {
     width: 100px;
     height: 30px;
   }
+  
+  .summary-stats {
+    flex-direction: row; // Mobilde de yan yana kalsın
+    gap: 8px; // Aralarında boşluk
+  }
+  
+  .stat-item {
+    .stat-value {
+      font-size: 16px; // Mobilde daha küçük
+    }
+    
+    .stat-label {
+      font-size: 8px; // Mobilde daha küçük
+    }
+  }
 }
+
 ion-item{
   --background: #ebecf0;
 }

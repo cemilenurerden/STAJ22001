@@ -6,6 +6,7 @@ import { IonicModule } from '@ionic/angular';
 
 import { GlucosePageRoutingModule } from './glucose-routing.module';
 import { GlucosePage } from './glucose.page';
+import { TranslateModule } from '@ngx-translate/core';
 
 
 @NgModule({
@@ -14,6 +15,7 @@ import { GlucosePage } from './glucose.page';
     FormsModule,
     IonicModule,
     GlucosePageRoutingModule,
+    TranslateModule
 
   ],
   declarations: [GlucosePage],

@@ -1,13 +1,230 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>food</ion-title>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ 'FOOD_TITLE' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleAdvanced()">
+        <ion-icon name="options-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">food</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <!-- Günlük Özet Kartı -->
+  <ion-card class="summary-card">
+    <ion-card-header>
+      <ion-card-title>{{ 'TODAY_SUMMARY' | translate }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="summary-stats">
+        <div class="stat-item">
+          <ion-icon name="nutrition-outline" color="primary"></ion-icon>
+          <div>
+            <h3>{{ totalCarbsToday }}g</h3>
+            <p>{{ 'CARBOHYDRATES' | translate }}</p>
+          </div>
+        </div>
+        <div class="stat-item">
+          <ion-icon name="flame-outline" color="warning"></ion-icon>
+          <div>
+            <h3>{{ totalCaloriesToday }} kcal</h3>
+            <p>{{ 'CALORIES' | translate }}</p>
+          </div>
+        </div>
+        <div class="stat-item">
+          <ion-icon name="restaurant-outline" color="success"></ion-icon>
+          <div>
+            <h3>{{ todayEntries.length }}</h3>
+            <p>{{ 'RECORDS' | translate }}</p>
+          </div>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Yemek Ekleme Formu -->
+  <ion-card class="form-card">
+    <ion-card-header>
+      <ion-card-title>{{ 'ADD_NEW_FOOD' | translate }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <form>
+        <!-- Sık Kullanılan Yemekler -->
+        <ion-item>
+          <ion-label position="stacked">{{ 'COMMON_FOODS' | translate }}</ion-label>
+          <ion-select 
+            placeholder="{{ 'SELECT_FOOD' | translate }}"
+            (ionChange)="onCommonFoodSelect($event)"
+            interface="popover">
+            <ion-select-option value="">{{ 'MANUAL_ENTRY' | translate }}</ion-select-option>
+            <ion-select-option 
+              *ngFor="let food of commonFoods" 
+              [value]="food.name">
+              {{ food.name }} ({{ food.carbs }}g karbonhidrat)
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <!-- Yemek Adı -->
+        <ion-item>
+          <ion-label position="stacked">{{ 'FOOD_NAME' | translate }} *</ion-label>
+          <ion-input 
+            [(ngModel)]="foodEntry.foodName" 
+                          placeholder="{{ 'ENTER_FOOD' | translate }}"
+            name="foodName">
+          </ion-input>
+        </ion-item>
+
+        <!-- Öğün Türü -->
+        <ion-item>
+          <ion-label position="stacked">{{ 'MEAL_TYPE' | translate }}</ion-label>
+          <ion-select 
+            [(ngModel)]="foodEntry.mealType" 
+            name="mealType"
+            interface="popover">
+            <ion-select-option 
+              *ngFor="let meal of mealTypes" 
+              [value]="meal.value">
+              <ion-icon [name]="meal.icon"></ion-icon>
+              {{ meal.label }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <!-- Porsiyon -->
+        <ion-item>
+          <ion-label position="stacked">{{ 'PORTION' | translate }}</ion-label>
+          <ion-select 
+            [(ngModel)]="foodEntry.portion" 
+            name="portion"
+            (ionChange)="onPortionChange()"
+            interface="popover">
+            <ion-select-option value="0.5">0.5 porsiyon</ion-select-option>
+            <ion-select-option value="1">1 porsiyon</ion-select-option>
+            <ion-select-option value="1.5">1.5 porsiyon</ion-select-option>
+            <ion-select-option value="2">2 porsiyon</ion-select-option>
+            <ion-select-option value="3">3 porsiyon</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <!-- Karbonhidrat -->
+        <ion-item>
+          <ion-label position="stacked">{{ 'CARBS_GRAM' | translate }} *</ion-label>
+          <ion-input 
+            [(ngModel)]="foodEntry.carbohydrates" 
+            type="number" 
+            placeholder="0"
+            name="carbohydrates">
+          </ion-input>
+        </ion-item>
+
+        <!-- Gelişmiş Seçenekler -->
+        <div *ngIf="showAdvanced">
+          <!-- Kalori -->
+          <ion-item>
+            <ion-label position="stacked">Kalori (kcal)</ion-label>
+            <ion-input 
+              [(ngModel)]="foodEntry.calories" 
+              type="number" 
+              placeholder="0"
+              name="calories">
+            </ion-input>
+          </ion-item>
+
+          <!-- Protein -->
+          <ion-item>
+            <ion-label position="stacked">Protein (gram)</ion-label>
+            <ion-input 
+              [(ngModel)]="foodEntry.protein" 
+              type="number" 
+              placeholder="0"
+              name="protein">
+            </ion-input>
+          </ion-item>
+
+          <!-- Yağ -->
+          <ion-item>
+            <ion-label position="stacked">Yağ (gram)</ion-label>
+            <ion-input 
+              [(ngModel)]="foodEntry.fat" 
+              type="number" 
+              placeholder="0"
+              name="fat">
+            </ion-input>
+          </ion-item>
+
+          <!-- Notlar -->
+          <ion-item>
+            <ion-label position="stacked">Notlar</ion-label>
+            <ion-textarea 
+              [(ngModel)]="foodEntry.notes" 
+              placeholder="Ek notlarınız..."
+              name="notes"
+              rows="3">
+            </ion-textarea>
+          </ion-item>
+        </div>
+
+        <!-- Kaydet Butonu -->
+        <ion-button 
+          expand="block" 
+          (click)="saveFoodEntry()"
+          class="save-button">
+                     <ion-icon name="save-outline" slot="start"></ion-icon>
+           {{ 'SAVE_FOOD' | translate }}
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Bugünkü Kayıtlar -->
+  <ion-card *ngIf="todayEntries.length > 0" class="entries-card">
+    <ion-card-header>
+      <ion-card-title>{{ 'TODAY_RECORDS' | translate }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item-sliding *ngFor="let entry of todayEntries">
+          <ion-item>
+            <ion-icon 
+              [name]="getMealTypeIcon(entry.mealType)" 
+              slot="start"
+              color="primary">
+            </ion-icon>
+            <ion-label>
+              <h2>{{ entry.foodName }}</h2>
+              <p>{{ getMealTypeLabel(entry.mealType) }} • {{ formatTime(entry.createdAt) }}</p>
+              <p class="nutrition-info">
+                <ion-badge color="primary">{{ entry.carbohydrates }}g karbonhidrat</ion-badge>
+                <ion-badge *ngIf="entry.calories" color="warning">{{ entry.calories }} kcal</ion-badge>
+              </p>
+            </ion-label>
+            <ion-note slot="end">
+              {{ entry.portion }} porsiyon
+            </ion-note>
+          </ion-item>
+          <ion-item-options side="end">
+            <ion-item-option color="danger" (click)="deleteEntry(entry)">
+              <ion-icon name="trash-outline"></ion-icon>
+              Sil
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Boş Durum -->
+  <ion-card *ngIf="todayEntries.length === 0" class="empty-card">
+    <ion-card-content class="ion-text-center">
+      <ion-icon name="restaurant-outline" size="large" color="medium"></ion-icon>
+             <h3>{{ 'NO_FOOD_RECORDS' | translate }}</h3>
+       <p>{{ 'START_RECORDING' | translate }}</p>
+    </ion-card-content>
+  </ion-card>
 </ion-content>

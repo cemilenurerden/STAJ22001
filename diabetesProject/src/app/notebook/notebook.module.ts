@@ -7,13 +7,15 @@ import { IonicModule } from '@ionic/angular';
 import { NotebookPageRoutingModule } from './notebook-routing.module';
 
 import { NotebookPage } from './notebook.page';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    NotebookPageRoutingModule
+    NotebookPageRoutingModule,
+    TranslateModule
   ],
   declarations: [NotebookPage]
 })
