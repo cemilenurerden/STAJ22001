@@ -1,51 +1,23 @@
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-button (click)="goBack()">
+      <ion-button (click)="goBack()" class="back-button">
         <ion-icon name="arrow-back-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
     <ion-title>{{ 'FOOD_TITLE' | translate }}</ion-title>
-    <ion-buttons slot="end">
-      <ion-button (click)="toggleAdvanced()">
-        <ion-icon name="options-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
+    
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <!-- Günlük Özet Kartı -->
-  <ion-card class="summary-card">
-    <ion-card-header>
-      <ion-card-title>{{ 'TODAY_SUMMARY' | translate }}</ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      <div class="summary-stats">
-        <div class="stat-item">
-          <ion-icon name="nutrition-outline" color="primary"></ion-icon>
-          <div>
-            <h3>{{ totalCarbsToday }}g</h3>
-            <p>{{ 'CARBOHYDRATES' | translate }}</p>
-          </div>
-        </div>
-        <div class="stat-item">
-          <ion-icon name="flame-outline" color="warning"></ion-icon>
-          <div>
-            <h3>{{ totalCaloriesToday }} kcal</h3>
-            <p>{{ 'CALORIES' | translate }}</p>
-          </div>
-        </div>
-        <div class="stat-item">
-          <ion-icon name="restaurant-outline" color="success"></ion-icon>
-          <div>
-            <h3>{{ todayEntries.length }}</h3>
-            <p>{{ 'RECORDS' | translate }}</p>
-          </div>
-        </div>
-      </div>
-    </ion-card-content>
-  </ion-card>
+<ion-content class="modern-content ion-padding">
+  <div class="hero-section">
+    <div class="hero-content">
+      <ion-icon name="restaurant-outline" class="hero-icon"></ion-icon>
+      <h1 class="hero-title">Yemek Takibi</h1>
+      <p class="hero-subtitle">Öğün ve besin kayıtlarınızı yönetin</p>
+    </div>
+  </div>
 
   <!-- Yemek Ekleme Formu -->
   <ion-card class="form-card">
@@ -171,7 +143,7 @@
         </div>
 
         <!-- Kaydet Butonu -->
-        <ion-button 
+        <ion-button
           expand="block" 
           (click)="saveFoodEntry()"
           class="save-button">
@@ -182,49 +154,36 @@
     </ion-card-content>
   </ion-card>
 
-  <!-- Bugünkü Kayıtlar -->
-  <ion-card *ngIf="todayEntries.length > 0" class="entries-card">
+
+  <!-- Günlük Özet Kartı -->
+  <ion-card class="summary-card">
     <ion-card-header>
-      <ion-card-title>{{ 'TODAY_RECORDS' | translate }}</ion-card-title>
+      <ion-card-title>{{ 'TODAY_SUMMARY' | translate }}</ion-card-title>
     </ion-card-header>
     <ion-card-content>
-      <ion-list>
-        <ion-item-sliding *ngFor="let entry of todayEntries">
-          <ion-item>
-            <ion-icon 
-              [name]="getMealTypeIcon(entry.mealType)" 
-              slot="start"
-              color="primary">
-            </ion-icon>
-            <ion-label>
-              <h2>{{ entry.foodName }}</h2>
-              <p>{{ getMealTypeLabel(entry.mealType) }} • {{ formatTime(entry.createdAt) }}</p>
-              <p class="nutrition-info">
-                <ion-badge color="primary">{{ entry.carbohydrates }}g karbonhidrat</ion-badge>
-                <ion-badge *ngIf="entry.calories" color="warning">{{ entry.calories }} kcal</ion-badge>
-              </p>
-            </ion-label>
-            <ion-note slot="end">
-              {{ entry.portion }} porsiyon
-            </ion-note>
-          </ion-item>
-          <ion-item-options side="end">
-            <ion-item-option color="danger" (click)="deleteEntry(entry)">
-              <ion-icon name="trash-outline"></ion-icon>
-              Sil
-            </ion-item-option>
-          </ion-item-options>
-        </ion-item-sliding>
-      </ion-list>
+      <div class="summary-stats">
+        <div class="stat-item">
+          <ion-icon name="nutrition-outline" color="primary"></ion-icon>
+          <div>
+            <h3>{{ totalCarbsToday }}g</h3>
+            <p>{{ 'CARBOHYDRATES' | translate }}</p>
+          </div>
+        </div>
+        <div class="stat-item">
+          <ion-icon name="flame-outline" color="warning"></ion-icon>
+          <div>
+            <h3>{{ totalCaloriesToday }} kcal</h3>
+            <p>{{ 'CALORIES' | translate }}</p>
+          </div>
+        </div>
+        <div class="stat-item">
+          <ion-icon name="restaurant-outline" color="success"></ion-icon>
+          <div>
+            <h3>{{ todayEntries.length }}</h3>
+            <p>{{ 'RECORDS' | translate }}</p>
+          </div>
+        </div>
+      </div>
     </ion-card-content>
-  </ion-card>
-
-  <!-- Boş Durum -->
-  <ion-card *ngIf="todayEntries.length === 0" class="empty-card">
-    <ion-card-content class="ion-text-center">
-      <ion-icon name="restaurant-outline" size="large" color="medium"></ion-icon>
-             <h3>{{ 'NO_FOOD_RECORDS' | translate }}</h3>
-       <p>{{ 'START_RECORDING' | translate }}</p>
-    </ion-card-content>
-  </ion-card>
+  </ion-card>  
 </ion-content>

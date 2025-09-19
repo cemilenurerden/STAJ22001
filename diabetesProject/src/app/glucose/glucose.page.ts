@@ -9,9 +9,14 @@ import { GlucoseService, GlucoseEntry } from '../service/glucose.service';
   standalone: false,
 })
 export class GlucosePage implements OnInit {
-  glucose!: number;
+  glucose: number = 100; // Default value in the middle of range
   mealType: string = '';
   selectedMood: string | null = null;
+
+  // Range slider properties
+  minGlucose: number = 55;
+  maxGlucose: number = 400;
+  step: number = 1;
 
   moods = [
     { label: 'Happy', value: 'happy', image: 'assets/icon/laugh.png' },
@@ -27,14 +32,38 @@ export class GlucosePage implements OnInit {
     private toastController: ToastController
   ) {}
 
+  // Handle range slider changes
+  onGlucoseRangeChange(event: any) {
+    this.glucose = event.detail.value as number;
+    console.log('Glucose value changed to:', this.glucose);
+  }
+
   selectMood(value: string) {
     this.selectedMood = value;
   }
 
+  // Yeni metod: Glikoz seviyesi sınıflandırması
+  getGlucoseLevelClass(): string {
+    if (!this.glucose) return 'normal';
+    
+    if (this.glucose < 70) return 'low';
+    if (this.glucose >= 70 && this.glucose <= 140) return 'normal';
+    return 'high';
+  }
+
+  // Yeni metod: Glikoz durumu metni
+  getGlucoseStatusText(): string {
+    if (!this.glucose) return 'Normal';
+    
+    if (this.glucose < 70) return 'Düşük';
+    if (this.glucose >= 70 && this.glucose <= 140) return 'Normal';
+    return 'Yüksek';
+  }
+
   async saveGlucose() {
-    if (!this.glucose || this.glucose < 40 || this.glucose > 500) {
+    if (!this.glucose || this.glucose < this.minGlucose || this.glucose > this.maxGlucose) {
       const toast = await this.toastController.create({
-        message: 'Geçerli bir kan şekeri değeri girin (40-500 mg/dL).',
+        message: `Geçerli bir kan şekeri değeri girin (${this.minGlucose}-${this.maxGlucose} mg/dL).`,
         duration: 2000,
         color: 'danger'
       });

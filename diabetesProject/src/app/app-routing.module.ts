@@ -51,10 +51,6 @@ const routes: Routes = [
     path: 'charts',
     loadChildren: () => import('./charts/charts.module').then( m => m.ChartsPageModule)
   },
-  {
-    path: 'e-nabiz',
-    loadChildren: () => import('./e-nabiz/e-nabiz.module').then( m => m.ENabizPageModule)
-  },
   
  
 ];

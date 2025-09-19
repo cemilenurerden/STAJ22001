@@ -50,14 +50,7 @@
     <ion-buttons slot="start">
       <ion-menu-button autoHide="false"></ion-menu-button>
     </ion-buttons>
-
     <ion-title>&nbsp;</ion-title>
-
-    <ion-buttons slot="end">
-      <ion-button fill="clear" class="eNabizButton" (click)="eNabizClick()">
-        <img src="assets/icon/e_nabız.png" alt="eNAbiz"/>
-      </ion-button>
-    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
@@ -120,15 +113,7 @@
     </ion-card-content>
   </ion-card>
 
-  <!-- Cihaz Bağlantısı -->
-  <ion-card class="connectingToDevice">
-    <ion-card-content>
-     <h3 class="text">{{ 'CONNECT_MESSAGE' | translate }}</h3><br>
-      <ion-button class="connect-button" color="light" text="dark" (click)="connectDevice()">
-        {{ 'CONNECT_BUTTON' | translate }}
-      </ion-button>
-    </ion-card-content>
-  </ion-card>
+  
 
 </ion-content>
 

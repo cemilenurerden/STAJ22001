@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
+import { UserService } from './user.service';
 
 export interface FoodEntry {
+  userId?: string;
   id?: string;
   foodName: string;
   carbohydrates: number;
@@ -25,6 +27,7 @@ export interface MealType {
 })
 export class FoodService {
   private storageKey = 'food_entries';
+  constructor(private userService: UserService) {}
 
   // Öğün türleri
   mealTypes: MealType[] = [
@@ -50,13 +53,16 @@ export class FoodService {
     const entries = this.getEntries();
     entry.id = this.generateId();
     entry.createdAt = new Date().toISOString();
-    entries.unshift(entry); // Yeni kayıtları başa ekle
+    const userId = this.userService.getCurrentUserId();
+    entries.unshift({ ...entry, userId });
     localStorage.setItem(this.storageKey, JSON.stringify(entries));
   }
 
   getEntries(): FoodEntry[] {
     const stored = localStorage.getItem(this.storageKey);
-    return stored ? JSON.parse(stored) : [];
+    const all: FoodEntry[] = stored ? JSON.parse(stored) : [];
+    const userId = this.userService.getCurrentUserId();
+    return all.filter(e => e.userId === userId);
   }
 
   getEntriesByDate(date: Date): FoodEntry[] {

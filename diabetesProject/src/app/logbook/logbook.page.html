@@ -12,12 +12,12 @@
 <ion-content class="ion-padding">
   <ion-list>
     <ion-item-sliding *ngFor="let entry of allEntries; let i = index">
-      <ion-item lines="full" class="log-entry" [ngClass]="{'glucose-entry': entry.type === 'glucose', 'insulin-entry': entry.type === 'insulin'}">
+      <ion-item lines="full" class="log-entry" [ngClass]="{'glucose-entry': entry.type === 'glucose', 'insulin-entry': entry.type === 'insulin', 'food-entry': entry.type === 'food', 'activity-entry': entry.type === 'activity'}">
         <ion-label>
           <div class="entry-header">
             <h2 class="entry-date">{{ entry.createdAt | date: 'short' }}</h2>
-            <div class="entry-type-badge" [ngClass]="{'glucose-badge': entry.type === 'glucose', 'insulin-badge': entry.type === 'insulin'}">
-              {{ entry.type === 'glucose' ? '🧪 Glucose' : '💉 Insulin' }}
+            <div class="entry-type-badge" [ngClass]="{'glucose-badge': entry.type === 'glucose', 'insulin-badge': entry.type === 'insulin', 'food-badge': entry.type === 'food', 'activity-badge': entry.type === 'activity'}">
+              {{ entry.type === 'glucose' ? '🧪 Glucose' : (entry.type === 'insulin' ? '💉 Insulin' : (entry.type === 'food' ? '🍽️ Food' : '🏃 Activity')) }}
             </div>
           </div>
           
@@ -75,11 +75,51 @@
               </div>
             </div>
           </div>
+
+          <!-- Food Entry -->
+          <div *ngIf="entry.type === 'food'" class="food-content">
+            <div class="data-row">
+              <span class="data-label">🍴 Yemek:</span>
+              <span class="data-value">{{ entry.foodName }}</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">🍽️ Öğün:</span>
+              <span class="data-value">{{ entry.mealType }}</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">🥖 Karb:</span>
+              <span class="data-value">{{ entry.carbohydrates }} g</span>
+            </div>
+            <div class="data-row" *ngIf="entry.calories">
+              <span class="data-label">🔥 Kalori:</span>
+              <span class="data-value">{{ entry.calories }} kcal</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">🥄 Porsiyon:</span>
+              <span class="data-value">{{ entry.portion }}</span>
+            </div>
+          </div>
+
+          <!-- Activity Entry -->
+          <div *ngIf="entry.type === 'activity'" class="activity-content">
+            <div class="data-row">
+              <span class="data-label">⏱️ Süre:</span>
+              <span class="data-value">{{ entry.durationMin }} dk</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">🔥 Tahmini Kalori:</span>
+              <span class="data-value">{{ entry.calories || '≈' }} kcal</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">🍽️ Öğün Bağlantısı:</span>
+              <span class="data-value">{{ entry.afterMeal ? (entry.mealName || 'Evet') : 'Hayır' }}</span>
+            </div>
+          </div>
         </ion-label>
       </ion-item>
 
       <ion-item-options side="end">
-        <ion-item-option color="danger" expandable (click)="deleteEntry(i, entry.type)">
+        <ion-item-option color="danger" expandable (click)="deleteEntry(i, entry.type, entry)">
           🗑️ Sil
         </ion-item-option>
       </ion-item-options>

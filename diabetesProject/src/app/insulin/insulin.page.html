@@ -2,14 +2,23 @@
   <ion-toolbar>
     <ion-title>İnsülin Girişi</ion-title>
     <ion-buttons slot="start">
-      <ion-button (click)="goHome()">
+      <ion-button (click)="goHome()" class="back-button">
         <img src="/assets/icon/arrow-left.png" alt="">
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
+<ion-content class="modern-content ion-padding">
+
+  <!-- Hero Section (same look as glucose) -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <img src="/assets/icon/syringe.png" class="hero-icon" alt="İnsülin">
+      <h1 class="hero-title">İnsülin Takibi</h1>
+      <p class="hero-subtitle">İnsülin dozlarınızı düzenli kaydedin</p>
+    </div>
+  </div>
 
   <ion-card>
     <ion-card-header>
@@ -47,9 +56,7 @@
         </ion-item>
       </div>
 
-      <!-- Ayırıcı çizgi -->
-      <ion-item-divider></ion-item-divider>
-
+      
       <!-- Kısa Etkili Bölümü -->
       <div style="margin-top: 20px;">
         <h3 style="font-size: small; color: darkslategrey; margin-bottom: 10px;">Kısa Etkili</h3>
@@ -76,6 +83,6 @@
     </ion-card-content>
   </ion-card>
 
-  <ion-button expand="block" (click)="saveInsulin()">Kaydet</ion-button>
+  <ion-button expand="block" (click)="saveInsulin()" class="insulin-save-btn">Kaydet</ion-button>
 </ion-content>
 

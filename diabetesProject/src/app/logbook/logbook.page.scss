@@ -30,6 +30,16 @@
   color: white;
 }
 
+.food-badge {
+  background: linear-gradient(135deg, #FFC107, #FFA000);
+  color: #3a2f00;
+}
+
+.activity-badge {
+  background: linear-gradient(135deg, #bb757b, #9e5d69);
+  color: #0d2c00;
+}
+
 .data-row {
   display: flex;
   justify-content: space-between;
@@ -102,14 +112,48 @@
 .insulin-entry {
   border-left: 4px solid #2196F3;
 }
-ion-toolbar{
-  padding: 10px;
+
+.food-entry {
+  border-left: 4px solid #FFC107;
 }
-ion-buttons{
- padding-top: 10px;
+
+.food-content {
+  padding: 8px;
+  background: rgba(255, 193, 7, 0.08);
+  border-radius: 6px;
+  border-left: 3px solid #FFC107;
 }
-ion-title{
- padding-top: 10px;
+
+.activity-entry {
+  border-left: 4px solid #a9535a;
+}
+
+.activity-content {
+  padding: 8px;
+  background: rgba(139, 195, 74, 0.08);
+  border-radius: 12px;
+  border-left: 3px solid #a9535a;
+}
+// Match Home/Glucose header style but thinner
+ion-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+ion-toolbar {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  --color: white !important;
+  --min-height: 60px;
+  --border-width: 0;
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+ion-title {
+  color: white !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  letter-spacing: 0.5px !important;
 }
 
 

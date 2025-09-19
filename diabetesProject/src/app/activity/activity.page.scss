@@ -1,0 +1,67 @@
+ion-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+ion-toolbar {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  --color: white !important;
+  --min-height: 80px;
+  --border-width: 0;
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+ion-title {
+  color: white !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  letter-spacing: 0.5px !important;
+}
+
+ion-button.back-button {
+  --color: white !important;
+  --background: rgba(255, 255, 255, 0.2) !important;
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+ion-content {
+  --background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  --padding-start: 4px; /* sağ-sol yaklaşsın */
+  --padding-end: 4px;
+}
+
+ion-card {
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.activity-save-btn {
+  --background: #6e8e89; /* mor ton */
+  --background-hover: #527a70;
+  --background-activated: #5b8398;
+  --color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);
+}
+
+/* Hero section (glucose/insülin ile tutarlı) */
+.hero-section {
+  border-radius: 20px;
+  margin: 16px;
+  margin-bottom: 24px;
+  padding: 32px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content { position: relative; z-index: 1; }
+.hero-icon { font-size: 48px; color: rgb(146, 139, 139); margin-bottom: 16px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2)); }
+.hero-title { color: rgb(127, 118, 118); font-size: 28px; font-weight: 800; margin: 0 0 8px 0; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+.hero-subtitle { color: rgba(143, 137, 137, 0.9); font-size: 16px; margin: 0; font-weight: 400; }
+
+

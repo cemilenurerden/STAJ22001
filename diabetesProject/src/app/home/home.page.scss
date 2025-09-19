@@ -23,17 +23,11 @@ canvas {
   
 }
 
-//menu butonu aşağı indirmek için
-ion-menu-button{
-  margin-top: 20px;
-  color: rgb(7, 7, 8);
-  
-}
 
 // Günlük Özet
 .daily-summary {
   border-radius: 16px;
-  margin-bottom: 20px;
+  margin: 0 0px 20px 0px; // sağ-sol yaklaşsın
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
   
   ion-card-header {
@@ -139,10 +133,6 @@ ion-menu-button{
   font-style: italic;
 }
 
-ion-title{
-  background-color: #2b3a58;
-  
-}
 
 .ion-padding{
  margin:0px;
@@ -153,9 +143,38 @@ ion-content{
   --background:#ebecf0;
 }
 
-ion-header{
-  box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;
-  
+// Header Styling - Modern gradient like glucose page but thinner
+ion-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+ion-toolbar {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  --color: white !important;
+  --min-height: 60px; // Thinner than glucose (80px)
+  --border-width: 0;
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+// Menu button styling
+ion-menu-button {
+  --color: white !important;
+  --background: rgba(255, 255, 255, 0.2) !important;
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  margin-right: 8px;
+}
+
+// Title styling
+ion-title {
+  color: white !important;
+  font-size: 20px !important; // Smaller than glucose (22px)
+  font-weight: 700 !important;
+  text-align: center !important;
+  letter-spacing: 0.5px !important;
 }
 
 .eNabizButton {

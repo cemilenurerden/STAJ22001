@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { NavController, AlertController, ToastController, ModalController } from '@ionic/angular';
+import { NavController, ToastController } from '@ionic/angular';
 import { TranslateService } from '@ngx-translate/core';
 import { FoodService, FoodEntry, MealType } from '../service/food.service';
 
@@ -27,31 +27,32 @@ export class FoodPage implements OnInit {
   commonFoods: any[] = [];
   showAdvanced = false;
   selectedCommonFood: any = null;
-  todayEntries: FoodEntry[] = [];
-  totalCarbsToday = 0;
-  totalCaloriesToday = 0;
+  // Günlük özet logbook'a taşındı; burada liste tutulmuyor
+
+  // Template uyumluluğu için hesaplanan özellikler
+  get totalCarbsToday(): number {
+    return this.foodService.getTotalCarbsToday();
+  }
+
+  get totalCaloriesToday(): number {
+    return this.foodService.getTotalCaloriesToday();
+  }
+
+  get todayEntries(): FoodEntry[] {
+    return this.foodService.getTodayEntries();
+  }
 
   constructor(
     private foodService: FoodService,
     private navCtrl: NavController,
-    private alertController: AlertController,
     private toastController: ToastController,
-    private modalController: ModalController,
     private translate: TranslateService
   ) {
     this.mealTypes = this.foodService.mealTypes;
     this.commonFoods = this.foodService.commonFoods;
   }
 
-  ngOnInit() {
-    this.loadTodayData();
-  }
-
-  loadTodayData() {
-    this.todayEntries = this.foodService.getTodayEntries();
-    this.totalCarbsToday = this.foodService.getTotalCarbsToday();
-    this.totalCaloriesToday = this.foodService.getTotalCaloriesToday();
-  }
+  ngOnInit() {}
 
   onCommonFoodSelect(event: any) {
     const selectedFood = event.detail.value;
@@ -90,7 +91,6 @@ export class FoodPage implements OnInit {
     try {
       this.foodService.saveEntry(this.foodEntry);
       this.showToast(this.translate.instant('FOOD_SAVED'));
-      this.loadTodayData();
       this.resetForm();
     } catch (error) {
       this.showToast(this.translate.instant('SAVE_ERROR'));
@@ -112,45 +112,7 @@ export class FoodPage implements OnInit {
     this.selectedCommonFood = null;
   }
 
-  async deleteEntry(entry: FoodEntry) {
-    const alert = await this.alertController.create({
-      header: this.translate.instant('DELETE_RECORD'),
-      message: `${entry.foodName} ${this.translate.instant('DELETE_CONFIRM')}`,
-      buttons: [
-        {
-          text: this.translate.instant('CANCEL'),
-          role: 'cancel'
-        },
-        {
-          text: this.translate.instant('DELETE'),
-          handler: () => {
-            this.foodService.deleteEntry(entry.id!);
-            this.loadTodayData();
-            this.showToast(this.translate.instant('RECORD_DELETED'));
-          }
-        }
-      ]
-    });
-
-    await alert.present();
-  }
-
-  getMealTypeIcon(mealType: string): string {
-    const meal = this.mealTypes.find(m => m.value === mealType);
-    return meal ? meal.icon : 'restaurant-outline';
-  }
-
-  getMealTypeLabel(mealType: string): string {
-    const meal = this.mealTypes.find(m => m.value === mealType);
-    return meal ? meal.label : mealType;
-  }
-
-  formatTime(dateString: string): string {
-    return new Date(dateString).toLocaleTimeString('tr-TR', {
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  }
+  
 
   async showToast(message: string) {
     const toast = await this.toastController.create({

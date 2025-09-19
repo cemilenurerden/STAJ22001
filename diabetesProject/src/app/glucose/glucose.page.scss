@@ -1,116 +1,555 @@
+// Modern Glucose Page Styles - Keeping Emoji Slider Functionality
+// ================================================================
 
-ion-title{
-  font-size: 20px;
-  font-weight: bold;
-  background-color: #2b3a58 !important;
+// CSS Variables
+:root {
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --warning-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  --danger-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+  
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --shadow-light: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  --shadow-medium: 0 4px 20px rgba(0, 0, 0, 0.1);
+  
+  --border-radius: 20px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// Header Styling - Fixed
+ion-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
 }
 
 ion-toolbar {
-  --min-height: 70px; /* varsayılan genelde 56px olur, büyütmek için artır */
-  background-color: #2b3a58 !important;
-  color: rgba(255, 255, 255, 0.855);
-  text-size-adjust: 8px;
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  --color: white !important;
+  --min-height: 80px;
+  --border-width: 0;
+  --padding-start: 16px;
+  --padding-end: 16px;
 }
 
-ion-card {
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  border-radius:0;
-  padding: 16px;
-  width: 100%;
-  max-width: 400px;
-  margin: 0; /* ortala */
-  height: 100%;
+// Button Styling - Fixed
+ion-button.back-button {
+  --color: white !important;
+  --background: rgba(255, 255, 255, 0.2) !important;
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  margin-right: 8px;
 }
 
-
-
-.full-width-card {
-  width: 100vw !important;   /* yüzde yüz genişlik */
-  margin: 0 !important;     /* kenar boşluklarını sıfırla */
-  border-radius: 0;         /* köşeleri düzleştir (isteğe bağlı) */
-  box-shadow: none;         /* gölgeyi kaldır (isteğe bağlı) */
-  //background-image: url('/assets/icon/arkaplan.jpg'); /* arkaplan resmi */
-  background-size: cover;   /* resmi tam kapsasın */
-  background-position: center; /* resmi ortala */       
-  background-color: #ebecf0;
-  margin: 0px 10px 0px 5px;
-  padding:0px 10px 0px 5px;
-   
+ion-button.info-button {
+  --color: white !important;
+  --background: rgba(255, 255, 255, 0.2) !important;
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  margin-left: 8px;
 }
 
+// Title Styling - Fixed
+ion-title {
+  color: white !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  letter-spacing: 0.5px !important;
+}
 
+// Modern Content
+.modern-content {
+  --background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  --padding-start: 0px;
+  --padding-end: 0px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+}
 
-.custom-item {
-  --background: #c7bfbf;
-  border-radius: 12px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+// Hero Section
+.hero-section {
+  background: var(--primary-gradient);
+  border-radius: var(--border-radius);
+  margin-bottom: 24px;
+  padding: 32px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
   
-}
-
-
-
-
-
-.save-btn {
-  border-radius: 20px;
-  --background: rgb(82, 93, 125);
-  color: #fff;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-  margin-top: 16px;
-}
-
-.mood-section {
-  margin: 16px 0;
-
-  h3 {
-    text-align: center;
-    font-weight: 600;
-    margin-bottom: 10px;
-    color: #fff;
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.3;
   }
+  
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    
+    
+    .hero-icon {
+      font-size: 48px;
+      color: white;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    }
+    
+    .hero-title {
+      color: white;
+      font-size: 28px;
+      font-weight: 800;
+      margin: 0 0 8px 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    
+    .hero-subtitle {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 16px;
+      margin: 0;
+      font-weight: 400;
+    }
+  }
+}
+
+// Modern Form Card
+.modern-form-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-light);
+  margin-bottom: 24px;
+  overflow: hidden;
+
+  
+  .form-content {
+    padding: 0px;
+    margin-top: 0px;
+  }
+}
+
+// Section Headers
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  
+  .section-icon {
+    font-size: 24px;
+    color: var(--ion-color-primary);
+    margin-right: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #6f6f79; // Glikoz Takibi yazısıyla aynı koyu gri renk
+  }
+}
+
+// Input Section - Compact & Modern
+.input-section {
+  margin-bottom: 20px;
+  
+  
+  .modern-input-container {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid rgba(102, 126, 234, 0.15);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    padding: 20px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+    position: relative;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    
+    &:hover {
+      border-color: rgba(102, 126, 234, 0.25);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
+    
+    .input-label {
+      font-weight: 600;
+      color: var(--ion-color-dark);
+      font-size: 16px;
+      margin-bottom: 20px;
+      display: block;
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+    
+    .range-container {
+      .glucose-range {
+        --bar-background: rgba(102, 126, 234, 0.2);
+        --bar-background-active: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --bar-height: 2px;
+        --bar-border-radius: 1px;
+        --knob-background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --knob-size: 12px;
+        --knob-box-shadow: 0 1px 4px rgba(102, 126, 234, 0.4);
+        --pin-background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --pin-color: white;
+        --height: 20px;
+        margin: 8px 0;
+        
+        ion-label {
+          font-size: 10px;
+          font-weight: 600;
+          color: var(--ion-color-medium);
+          margin: 3px 0;
+        }
+      }
+      
+      .current-value-display {
+        text-align: center;
+        margin-top: 8px;
+        padding: 6px;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        border-radius: 6px;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        
+        .current-value {
+          font-size: 20px;
+          font-weight: 900;
+          color: var(--ion-color-primary);
+          margin-right: 3px;
+          display: inline-block;
+        }
+        
+        .current-unit {
+          font-size: 10px;
+          font-weight: 600;
+          color: var(--ion-color-medium);
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+      }
+    }
+  }
+}
+
+// Mood Section - KEEPING EXISTING FUNCTIONALITY
+.mood-section {
+  margin-bottom: 32px;
 
   .mood-slider {
     display: flex;
     overflow-x: auto;
-    gap: 16px;
-    padding: 8px;
+    gap: 12px;
+    padding: 7px;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
+    margin-top: 16px;
+    
+    // Modern scrollbar styling
+    &::-webkit-scrollbar {
+      height: 6px;
+    }
+    
+    &::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 3px;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: var(--primary-gradient);
+      border-radius: 3px;
+    }
   }
 
   .mood-item {
     flex: 0 0 auto;
     text-align: center;
-    width: 70px;
+    width: 64px;
     scroll-snap-align: center;
-    border-radius: 50%;
-    padding: 10px;
-    transition: transform 0.2s;
-    background: #c7bfbf;
-    color: #fff;
-  }
-
-  .mood-item.selected {
-    background: #d19628;
-    transform: scale(1.1);
+    border-radius: 17px;
+    padding: 8px 10px;
+    transition: var(--transition);
+    background: white;
+    border: 2px solid transparent;
+    box-shadow: var(--shadow-medium);
+    cursor: pointer;
     
-  }
-  .mood-item.selected img {
-    opacity: 1;
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      border-color: rgba(102, 126, 234, 0.3);
+    }
     
-  }
+    &.selected {
+      background: var(--primary-gradient);
+      transform: scale(1.02);
+      border-color: transparent;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      
+      img {
+        opacity: 1;
+        filter: brightness(0) invert(1);
+      }
+      
+      p {
+        color: white;
+        font-weight: 700;
+      }
+    }
+    
+    img {
+      width: 30px;
+      height: 30px;
+      opacity: 0.7;
+      transition: var(--transition);
+      margin-bottom: 3px;
+    }
 
-  .mood-item img {
-    width: 40px;
-    height: 40px;
-    opacity: 0.6;
+    p {
+      display: block;
+      margin: 0;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ion-color-medium);
+      transition: var(--transition);
+    }
   }
+}
 
-  .mood-item p {
-    display: none;
+// Meal Section
+.meal-section {
+  margin-bottom: 32px;
+  
+  .modern-select-item {
+    --background: white;
+    --border-radius: 14px;
+    --border-width: 0;
+    --box-shadow: var(--shadow-medium);
+    --padding-start: 24px;
+    --padding-end: 24px;
+    --padding-top: 6px;
+    --padding-bottom: 6px;
+    transition: var(--transition);
+    margin: 0 auto;
+    
+    &:hover {
+      --box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+    }
+    
+    .meal-select {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ion-color-dark);
+    }
+  }
+}
+
+// Modern Save Button
+.modern-save-btn {
+  --background: #748fa6;
+  --border-radius: 18px;
+  --box-shadow: 0 6px 20px rgba(79, 172, 254, 0.4);
+  --color: white;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  transition: all 0.3s ease;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  
+  &:hover:not([disabled]) {
+    --box-shadow: 0 10px 30px rgba(79, 172, 254, 0.6);
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.4);
   }
   
+  &:disabled {
+    --background: var(--ion-color-medium);
+    --box-shadow: none;
+    opacity: 0.6;
+  }
+  
+  ion-icon {
+    font-size: 22px;
+    margin-right: 10px;
+  }
+}
+
+// Stats Card
+.stats-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-light);
+  margin-bottom: 24px;
+  
+  .stats-content {
+    padding: 24px;
+    text-align: center;
+    
+    .stats-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ion-color-medium);
+      margin: 0 0 16px 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .glucose-display {
+      margin-bottom: 16px;
+      
+      .glucose-value {
+        font-size: 48px;
+        font-weight: 900;
+        color: var(--ion-color-primary);
+        margin-right: 8px;
+      }
+      
+      .glucose-unit {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--ion-color-medium);
+      }
+    }
+    
+    .glucose-status {
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      
+      &.low {
+        background: var(--danger-gradient);
+        color: white;
+      }
+      
+      &.normal {
+        background: var(--success-gradient);
+        color: white;
+      }
+      
+      &.high {
+        background: var(--warning-gradient);
+        color: white;
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 576px) {
+  .hero-section {
+    padding: 24px 16px;
+    
+    .hero-content {
+      .hero-title {
+        font-size: 24px;
+        color: #6f6f79;
+      }
+      
+      .hero-subtitle {
+        font-size: 14px;
+        color: #85858e;
+      }
+    }
+  }
+  
+  .mood-item {
+    width: 70px;
+    padding: 14px 10px;
+  }
+  
+  .form-content {
+    padding: 20px 16px;
+  }
+}
+
+// Dark Mode Support
+@media (prefers-color-scheme: dark) {
+  .modern-content {
+    --background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  }
+  
+  .modern-form-card,
+  .stats-card {
+    --glass-bg: rgba(0, 0, 0, 0.3);
+    --glass-border: rgba(255, 255, 255, 0.1);
+  }
+  
+  .modern-input-item,
+  .modern-select-item {
+    --background: rgba(255, 255, 255, 0.1);
+  }
+  
+  .mood-item {
+    background: rgba(255, 255, 255, 0.1);
+    
+    .mood-label {
+      color: rgba(255, 255, 255, 0.8);
+    }
+  }
+}
+
+// Animations
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-section,
+.modern-form-card,
+.stats-card {
+  animation: slideInUp 0.6s ease-out;
+}
+
+.mood-item {
+  animation: fadeIn 0.4s ease-out;
+}
+
+// Smooth scrolling
+.modern-content {
+  scroll-behavior: smooth;
+}
+
+// Focus states
+.modern-input-item:focus-within,
+.modern-select-item:focus-within {
+  --box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
 }
 
 

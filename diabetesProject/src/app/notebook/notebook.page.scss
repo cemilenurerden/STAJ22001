@@ -15,9 +15,31 @@ ion-textarea {
   --background: rgb(8, 90, 93);
 }
 .note{
-  color: rgb(8, 90, 93);
+  color: rgb(220, 230, 230);
 }
 
 .noteText{
-  color: rgb(8, 90, 93);
+  color: rgb(215, 220, 220);
+}
+
+// Header like Home/Glucose but thinner
+ion-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+ion-toolbar {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  --color: white !important;
+  --min-height: 60px;
+  --border-width: 0;
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+ion-title {
+  color: white !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  letter-spacing: 0.5px !important;
 }

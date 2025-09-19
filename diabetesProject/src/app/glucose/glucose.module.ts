@@ -13,7 +13,7 @@ import { TranslateModule } from '@ngx-translate/core';
   imports: [
     CommonModule,
     FormsModule,
-    IonicModule,
+    IonicModule.forRoot(),
     GlucosePageRoutingModule,
     TranslateModule
 

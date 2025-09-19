@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { UserService } from './user.service';
 
 export interface ThemeSettings {
   isDarkMode: boolean;
@@ -19,12 +20,12 @@ export class ThemeService {
 
   themeSettings$ = this.themeSettings.asObservable();
 
-  constructor() {
+  constructor(private userService: UserService) {
     this.loadThemeSettings();
   }
 
   private loadThemeSettings() {
-    const savedSettings = localStorage.getItem('themeSettings');
+    const savedSettings = localStorage.getItem(this.getThemeKey());
     if (savedSettings) {
       const settings = JSON.parse(savedSettings);
       this.themeSettings.next(settings);
@@ -37,7 +38,7 @@ export class ThemeService {
     const newSettings = { ...currentSettings, ...settings };
     
     this.themeSettings.next(newSettings);
-    localStorage.setItem('themeSettings', JSON.stringify(newSettings));
+    localStorage.setItem(this.getThemeKey(), JSON.stringify(newSettings));
     this.applyTheme(newSettings);
   }
 
@@ -56,5 +57,10 @@ export class ThemeService {
 
   getCurrentSettings(): ThemeSettings {
     return this.themeSettings.value;
+  }
+
+  private getThemeKey(): string {
+    const userId = this.userService.getCurrentUserId();
+    return `themeSettings_${userId}`;
   }
 } 

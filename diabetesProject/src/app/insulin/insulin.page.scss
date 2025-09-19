@@ -1,22 +1,35 @@
-ion-toolbar {
-  --min-height: 70px; /* varsayılan genelde 56px olur, büyütmek için artır */
-  --background: #2b3a58 !important;
-  color: rgba(255, 255, 255, 0.855);
-  text-size-adjust: 8px;
+/* Header - match glucose page look */
+ion-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
 }
 
-ion-title{
- padding-top: 10px;
+ion-toolbar {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  --color: white !important;
+  --min-height: 80px;
+  --border-width: 0;
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+ion-title {
+  color: white !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  letter-spacing: 0.5px !important;
 }
 
 ion-content {
-  --background: #f2f2f7; // açık gri arka plan
-  padding: 16px;
+  --background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 4px; /* yan boşlukları azalt */
 }
 
 ion-card {
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-left: 4px;  /* varsayılan 16px'i azalt */
+  margin-right: 4px; /* varsayılan 16px'i azalt */
 }
 
 
@@ -25,10 +38,61 @@ ion-item:focus-within {
   --background: transparent;
 }
 
-.button-native::after {
-  background-color: rgb(82, 93, 125);
+/* Back button to match glucose */
+ion-button.back-button {
+  --color: white !important;
+  --background: rgba(255, 255, 255, 0.2) !important;
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  margin-right: 8px;
 }
 
-.button-inner{
-  --background-color: #2b3a58;
+/* Save button custom color */
+.insulin-save-btn {
+  --background: #7d9391; /* teal-700 */
+  --background-activated: #5f7573;
+  --background-hover: #0d6962;
+  --color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(93, 96, 96, 0.25);
+}
+
+/* Hero section (copied from glucose look) */
+.hero-section {
+  
+  border-radius: 20px;
+  margin-bottom: 24px;
+  padding: 32px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+.hero-title {
+  color: rgba(112, 119, 118, 0.836);
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.hero-subtitle {
+  color: rgba(150, 132, 132, 0.9);
+  font-size: 16px;
+  margin: 0;
+  font-weight: 400;
 }

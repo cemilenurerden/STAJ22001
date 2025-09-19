@@ -1,57 +1,117 @@
 // Modern Food Page Styles
 
+// Header styling to match glucose/insulin
+ion-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+ion-toolbar {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  --color: white !important;
+  --min-height: 80px;
+  --border-width: 0;
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+ion-title {
+  color: white !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  letter-spacing: 0.5px !important;
+}
+
+ion-button.back-button {
+  --color: white !important;
+  --background: rgba(255, 255, 255, 0.2) !important;
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  margin-right: 8px;
+}
+
+// Content background and hero section
+.modern-content {
+  --background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding-left: 4px; /* sağ-sol boşlukları azalt */
+  padding-right: 4px;
+}
+
+.hero-section {
+  border-radius: 20px;
+  margin: 16px;
+  margin-bottom: 24px;
+  padding: 32px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content { position: relative; z-index: 1; }
+.hero-icon { font-size: 48px; color: rgb(158, 156, 156); margin-bottom: 16px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2)); }
+.hero-title { color: rgb(184, 176, 176); font-size: 28px; font-weight: 800; margin: 0 0 8px 0; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+.hero-subtitle { color: rgba(162, 152, 152, 0.9); font-size: 16px; margin: 0; font-weight: 400; }
+
 .summary-card {
-  margin-bottom: 16px;
-  border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin: 0 4px 12px; /* daha az yer kaplasın */
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   
   ion-card-header {
-    padding-bottom: 8px;
+    padding: 8px 10px 4px;
     
     ion-card-title {
-      font-size: 18px;
+      text-align: center;
+      font-size: 16px;
       font-weight: 600;
       color: var(--ion-color-primary);
     }
+  }
+
+  ion-card-content {
+    padding: 8px 10px;
   }
 }
 
 .summary-stats {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
-  padding: 8px 0;
+  padding: 4px 0;
   
   .stat-item {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
+    min-width: 90px;
     
     ion-icon {
-      font-size: 24px;
-      margin-bottom: 8px;
+      font-size: 18px;
+      margin-bottom: 2px;
     }
     
     h3 {
       margin: 0;
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 600;
       color: var(--ion-color-dark);
     }
     
     p {
-      margin: 4px 0 0 0;
-      font-size: 12px;
+      margin: 2px 0 0 0;
+      font-size: 10px;
       color: var(--ion-color-medium);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
     }
   }
 }
 
 .form-card {
-  margin-bottom: 16px;
+  margin: 0 8px 16px; /* sağ-sol 8px */
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   
@@ -94,6 +154,10 @@ ion-item {
   font-weight: 600;
   font-size: 16px;
   height: 48px;
+  --background: #9faf92; /* amber */
+  --background-hover: #5c746a;
+  --background-activated: #658e7f;
+  --color: #ffffff;
   
   ion-icon {
     margin-right: 8px;
@@ -202,18 +266,10 @@ ion-item-options {
 // Responsive tasarım
 @media (max-width: 576px) {
   .summary-stats {
-    flex-direction: column;
-    gap: 16px;
-    
-    .stat-item {
-      flex-direction: row;
-      justify-content: center;
-      
-      ion-icon {
-        margin-right: 12px;
-        margin-bottom: 0;
-      }
-    }
+    flex-direction: row;      /* yanyana kalsın */
+    justify-content: space-between;
+    gap: 4px;
+    flex-wrap: nowrap;
   }
 }
 

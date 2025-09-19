@@ -1,27 +1,69 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
+<ion-header class="modern-header">
+  <ion-toolbar class="modern-toolbar">
     <ion-buttons slot="start">
-      <ion-button (click)="goHome()">
-        <img src="/assets/icon/arrow-left.png" alt="">
+      <ion-button (click)="goHome()" class="back-button">
+        <ion-icon name="arrow-back-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
-    <ion-title style="font-size:medium;">{{ 'GLUCOSE_ENTRY' | translate }}</ion-title>
+    <ion-title class="modern-title">{{ 'GLUCOSE_ENTRY' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="info-button">
+        <ion-icon name="information-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content style="--background:#ebecf0 ;">
+<ion-content class="modern-content">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <ion-icon name="fitness-outline" class="hero-icon"></ion-icon>
+      <h1 class="hero-title">{{ 'GLUCOSE_MONITORING' | translate }}</h1>
+      <p class="hero-subtitle">{{ 'TRACK_YOUR_GLUCOSE' | translate }}</p>
+    </div>
+  </div>
 
-  <ion-card class= "full-width-card">
-    <ion-card-content>
+  <!-- Main Form Card -->
+  <ion-card class="modern-form-card">
+    <ion-card-content class="form-content">
+      <!-- Glucose Input Section -->
+      <div class="input-section">
+        <div class="modern-input-container">
+          <ion-label class="input-label">
+            {{ 'GLUCOSE_VALUE' | translate }} (mg/dL)
+          </ion-label>
+          
+          <!-- Range Slider -->
+          <div class="range-container">
+            <ion-range
+              [(ngModel)]="glucose"
+              [min]="minGlucose"
+              [max]="maxGlucose"
+              [step]="step"
+              (ionChange)="onGlucoseRangeChange($event)"
+              class="glucose-range"
+              aria-label="Glucose range slider">
+              <ion-label slot="start">{{ minGlucose }}</ion-label>
+              <ion-label slot="end">{{ maxGlucose }}</ion-label>
+            </ion-range>
+            
+            <!-- Current Value Display -->
+            <div class="current-value-display">
+              <span class="current-value">{{ glucose }}</span>
+              <span class="current-unit">mg/dL</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
-      <ion-item class="custom-item">
-        <ion-label position="floating">{{ 'GLUCOSE_LABEL' | translate }}</ion-label>
-        <ion-input type="number" [(ngModel)]="glucose"></ion-input>
-      </ion-item>
-
-
+      <!-- Mood Selection Section - KEEPING EXISTING FUNCTIONALITY -->
       <div class="mood-section">
-        <h3 style="color: rgb(37, 115, 9) ;">{{ 'MOOD_QUESTION' | translate }}</h3>
+        <div class="section-header">
+          <ion-icon name="happy-outline" class="section-icon"></ion-icon>
+          <h3>{{ 'MOOD_QUESTION' | translate }}</h3>
+        </div>
+        
         <div class="mood-slider">
           <div
             class="mood-item"
@@ -35,21 +77,57 @@
         </div>
       </div>
 
+      <!-- Meal State Section -->
+      <div class="meal-section">
+        <div class="section-header">
+          <ion-icon name="restaurant-outline" class="section-icon"></ion-icon>
+          <h3>{{ 'MEAL_STATE' | translate }}</h3>
+        </div>
+        
+        <ion-item class="modern-select-item">
+          <ion-select 
+            [(ngModel)]="mealType" 
+            placeholder="Durum Seçiniz"
+            class="meal-select">
+            <ion-select-option value="aç">
+              <ion-icon name="sunny-outline"></ion-icon>
+              {{ 'FASTING' | translate }}
+            </ion-select-option>
+            <ion-select-option value="tok">
+              <ion-icon name="restaurant-outline"></ion-icon>
+              {{ 'FULL' | translate }}
+            </ion-select-option>
+            <ion-select-option value="rastgele">
+              <ion-icon name="time-outline"></ion-icon>
+              {{ 'RANDOM' | translate }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
 
-      <ion-item class="custom-item">
-        <ion-label>{{ 'MEAL_STATE' | translate }}</ion-label>
-        <ion-select [(ngModel)]="mealType" placeholder="Durum Seçiniz">
-          <ion-select-option value="aç">{{ 'FASTING' | translate }}</ion-select-option>
-          <ion-select-option value="tok">{{ 'FULL' | translate }}</ion-select-option>
-          <ion-select-option value="rastgele">{{ 'RANDOM' | translate }}</ion-select-option>
-        </ion-select>
-      </ion-item>
-
-      <ion-button expand="block" class="save-btn" (click)="saveGlucose()">
+      <!-- Save Button -->
+      <ion-button 
+        expand="block" 
+        class="modern-save-btn" 
+        (click)="saveGlucose()"
+        [disabled]="!glucose">
+        <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
         {{ 'SAVE_BUTTON' | translate }}
       </ion-button>
-
     </ion-card-content>
   </ion-card>
 
+  <!-- Quick Stats Card -->
+  <ion-card class="stats-card" *ngIf="glucose">
+    <ion-card-content class="stats-content">
+      <h3 class="stats-title">Glikoz Seviyeniz</h3>
+      <div class="glucose-display">
+        <span class="glucose-value">{{ glucose }}</span>
+        <span class="glucose-unit">mg/dL</span>
+      </div>
+      <div class="glucose-status" [class]="getGlucoseLevelClass()">
+        {{ getGlucoseStatusText() }}
+      </div>
+    </ion-card-content>
+  </ion-card>
 </ion-content>
